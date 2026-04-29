@@ -1,0 +1,35 @@
+package com.acme.statusmgr.beans;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class FreeJVMMemoryDetailsDecorator implements BasicServerDetails{
+    BasicServerDetails basicServerDetails;
+    Logger logger = LoggerFactory.getLogger(FreeJVMMemoryDetailsDecorator.class);
+    final Integer requestcost = 7;
+    public FreeJVMMemoryDetailsDecorator(BasicServerDetails basicServerDetails) {
+        this.basicServerDetails = basicServerDetails;
+    }
+
+    @Override
+    public long getId() {
+        return  basicServerDetails.getId();
+    }
+
+    @Override
+    public String getContentHeader() {
+        return basicServerDetails.getContentHeader();
+    }
+
+    @Override
+    public String getStatusDesc() {
+        String beg =  basicServerDetails.getStatusDesc();
+        String end =  ", and there are 127268272 bytes of JVM memory free";
+        return beg + end;
+    }
+
+    @Override
+    public Integer getRequestCost() {
+        return requestcost + basicServerDetails.getRequestCost();
+    }
+}
