@@ -24,7 +24,8 @@ public class FreeJVMMemoryDetailsDecorator implements BasicServerDetails{
     @Override
     public String getStatusDesc() {
         String beg =  basicServerDetails.getStatusDesc();
-        String end =  ", and there are 127268272 bytes of JVM memory free";
+        long freeMemory = Runtime.getRuntime().freeMemory();
+        String end = ", and there are " + freeMemory + " bytes of JVM memory free" ;
         return beg + end;
     }
 

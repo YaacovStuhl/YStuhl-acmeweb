@@ -24,7 +24,8 @@ public class JREVersionDetailsDecorator implements BasicServerDetails {
     @Override
     public String getStatusDesc() {
         String beg =  basicServerDetails.getStatusDesc();
-        String end =  ", and the JRE version is 15.0.2+7-27";
+        String version = System.getProperty("java.version");
+        String end = ", and the JRE version is " + version;
         return beg + end;
     }
 

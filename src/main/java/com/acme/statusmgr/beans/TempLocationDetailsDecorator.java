@@ -24,7 +24,8 @@ public class TempLocationDetailsDecorator implements BasicServerDetails{
     @Override
     public String getStatusDesc() {
         String beg =  basicServerDetails.getStatusDesc();
-        String end =  ", and the server's temp file location is M:\\\\AppData\\\\Local\\\\Temp";
+        String location = System.getenv("TEMP");
+        String end = ", and the server's temp file location is " + location;
         return beg + end;
     }
 

@@ -23,7 +23,8 @@ public class ProcessorsDetailsDecorator implements BasicServerDetails {
     @Override
     public String getStatusDesc() {
         String beg =  basicServerDetails.getStatusDesc();
-        String end =  ", and there are 4 processors available";
+        int processors = Runtime.getRuntime().availableProcessors();
+        String end = ", and there are " +  processors + " processors available";
         return beg + end;
     }
 
