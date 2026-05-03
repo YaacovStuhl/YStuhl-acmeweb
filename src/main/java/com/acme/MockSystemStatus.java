@@ -1,7 +1,6 @@
 package com.acme;
 
 import com.acme.statusmgr.SystemStatus;
-import com.acme.statusmgr.beans.BasicServerDetails;
 
 public class MockSystemStatus implements SystemStatus {
     public MockSystemStatus() {

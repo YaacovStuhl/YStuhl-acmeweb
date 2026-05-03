@@ -5,7 +5,6 @@ import org.slf4j.LoggerFactory;
 public class ProcessorsDetailsDecorator extends AbstractSystemDetails {
     BasicServerDetails basicServerDetails;
     Logger logger = LoggerFactory.getLogger(ProcessorsDetailsDecorator.class);
-    final Integer requestcost = 3;
     public ProcessorsDetailsDecorator(BasicServerDetails basicServerDetails) {
         super(0,null);//Placeholder values
         this.basicServerDetails = basicServerDetails;
@@ -31,6 +30,6 @@ public class ProcessorsDetailsDecorator extends AbstractSystemDetails {
 
     @Override
     public Integer getRequestCost() {
-        return requestcost + basicServerDetails.getRequestCost();
+        return AbstractSystemDetails.getPricingFacade().getProcessorsDetailCost() + basicServerDetails.getRequestCost();
     }
 }

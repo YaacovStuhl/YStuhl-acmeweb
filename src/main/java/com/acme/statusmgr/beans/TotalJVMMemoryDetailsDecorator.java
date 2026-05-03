@@ -6,7 +6,6 @@ import org.slf4j.LoggerFactory;
 public class TotalJVMMemoryDetailsDecorator extends AbstractSystemDetails {
     BasicServerDetails basicServerDetails;
     Logger logger = LoggerFactory.getLogger(TotalJVMMemoryDetailsDecorator.class);
-    final Integer requestcost = 13;
     public TotalJVMMemoryDetailsDecorator(BasicServerDetails basicServerDetails) {
         super(0,null);//Placeholder values
         this.basicServerDetails = basicServerDetails;
@@ -32,6 +31,6 @@ public class TotalJVMMemoryDetailsDecorator extends AbstractSystemDetails {
 
     @Override
     public Integer getRequestCost() {
-        return requestcost + basicServerDetails.getRequestCost();
+        return AbstractSystemDetails.getPricingFacade().getTotalJvmMemoryDetailCost() + basicServerDetails.getRequestCost();
     }
 }

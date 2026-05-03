@@ -7,10 +7,6 @@ import com.acme.servermgr.ServerManager;
  */
 public class ServerStatus extends AbstractSystemDetails{
    // Some info about the request
-    /**
-     * requestCost constant will have to be changed if we change costs or calc dynamically
-     */
-    private final Integer requestCost = 1;  // the cost in pennies of this request.
 
     /**
      * Construct a ServerStatus using info passed in for identification.
@@ -41,7 +37,7 @@ public class ServerStatus extends AbstractSystemDetails{
      * @return Integer representing the cost of request as number of pennies
      */
     public Integer getRequestCost() {
-        return requestCost;
+        return AbstractSystemDetails.getPricingFacade().getBaseRequestCost();
     }
 
 }
