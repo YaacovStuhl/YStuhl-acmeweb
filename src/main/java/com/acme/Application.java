@@ -1,5 +1,7 @@
 package com.acme;
 
+import com.acme.statusmgr.beans.AbstractSystemDetails;
+import com.acme.statusmgr.pricing.StandardPricingFacade;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -11,6 +13,8 @@ public class Application {
     //creating a change so that we can push the mater branch to the repo.
 
     public static void main(String[] args) {
+        AbstractSystemDetails.setSystemStatus(new RealSystemStatus());
+        AbstractSystemDetails.setPricingFacade(new StandardPricingFacade());
         SpringApplication.run(Application.class, args);
     }
 }
