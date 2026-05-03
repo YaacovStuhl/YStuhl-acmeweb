@@ -3,11 +3,12 @@ package com.acme.statusmgr.beans;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class TotalJVMMemoryDetailsDecorator implements BasicServerDetails {
+public class TotalJVMMemoryDetailsDecorator extends AbstractSystemDetails {
     BasicServerDetails basicServerDetails;
     Logger logger = LoggerFactory.getLogger(TotalJVMMemoryDetailsDecorator.class);
     final Integer requestcost = 13;
     public TotalJVMMemoryDetailsDecorator(BasicServerDetails basicServerDetails) {
+        super(0,null);//Placeholder values
         this.basicServerDetails = basicServerDetails;
     }
 
@@ -24,7 +25,7 @@ public class TotalJVMMemoryDetailsDecorator implements BasicServerDetails {
     @Override
     public String getStatusDesc() {
         String beg =  basicServerDetails.getStatusDesc();
-        long totalMemory = Runtime.getRuntime().totalMemory();
+        long totalMemory = super.getSystemStatus().getTotalJvmMemory();
         String end = ", and there is a total of " + totalMemory + " bytes of JVM memory" ;
         return beg + end;
     }

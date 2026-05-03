@@ -4,9 +4,7 @@ import com.acme.statusmgr.SystemStatus;
 import com.acme.statusmgr.beans.BasicServerDetails;
 
 public class MockSystemStatus implements SystemStatus {
-    BasicServerDetails basicServerDetails;
-    public MockSystemStatus(BasicServerDetails basicServerDetails) {
-        this.basicServerDetails = basicServerDetails;
+    public MockSystemStatus() {
     }
     @Override
     public int getAvailableProcessors() {
@@ -30,6 +28,6 @@ public class MockSystemStatus implements SystemStatus {
 
     @Override
     public String getTempLocation() {
-        return "M:\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp";
+        return "M:\\\\AppData\\\\Local\\\\Temp";
     }
 }

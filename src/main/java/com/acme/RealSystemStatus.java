@@ -1,19 +1,25 @@
 package com.acme;
 
-public class RealSystemStatus {
-    int getAvailableProcessors(){
+import com.acme.statusmgr.SystemStatus;
+
+public class RealSystemStatus implements SystemStatus {
+
+    public RealSystemStatus() {
+    }
+
+    public int getAvailableProcessors(){
         return Runtime.getRuntime().availableProcessors();
     }
-    long getFreeJVMMemory(){
+    public long getFreeJvmMemory(){
         return Runtime.getRuntime().freeMemory();
     }
-    long getTotalJVMMemory(){
+    public long getTotalJvmMemory(){
         return Runtime.getRuntime().totalMemory();
     }
-    String getJREVersion(){
+    public String getJreVersion(){
         return System.getProperty("java.version");
     }
-    String getTempLocation(){
+    public String getTempLocation(){
         return System.getenv("TEMP");
     }
 }

@@ -3,11 +3,12 @@ package com.acme.statusmgr.beans;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class FreeJVMMemoryDetailsDecorator implements BasicServerDetails{
+public class FreeJVMMemoryDetailsDecorator extends AbstractSystemDetails{
     BasicServerDetails basicServerDetails;
     Logger logger = LoggerFactory.getLogger(FreeJVMMemoryDetailsDecorator.class);
     final Integer requestcost = 7;
     public FreeJVMMemoryDetailsDecorator(BasicServerDetails basicServerDetails) {
+        super(0,null);//Placeholder values
         this.basicServerDetails = basicServerDetails;
     }
 
@@ -24,7 +25,7 @@ public class FreeJVMMemoryDetailsDecorator implements BasicServerDetails{
     @Override
     public String getStatusDesc() {
         String beg =  basicServerDetails.getStatusDesc();
-        long freeMemory = Runtime.getRuntime().freeMemory();
+        long freeMemory = super.getSystemStatus().getFreeJvmMemory();
         String end = ", and there are " + freeMemory + " bytes of JVM memory free" ;
         return beg + end;
     }

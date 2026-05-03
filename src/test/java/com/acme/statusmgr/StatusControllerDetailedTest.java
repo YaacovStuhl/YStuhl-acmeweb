@@ -15,6 +15,8 @@
  */
 package com.acme.statusmgr;
 
+import com.acme.MockSystemStatus;
+import com.acme.statusmgr.beans.AbstractSystemDetails;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -45,6 +47,7 @@ public class StatusControllerDetailedTest {
     @BeforeAll
     public static void beforeAll() {
        //todo StatusController.setSystemInfoFacade(null /* todo: Inject appropriate object */);
+        AbstractSystemDetails.setSystemStatus(new MockSystemStatus());
     }
 
 
